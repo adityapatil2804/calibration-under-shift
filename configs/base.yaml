@@ -1,0 +1,33 @@
+project:
+  name: calibration_under_shift
+  out_dir: results
+
+run:
+  seed: 0
+
+data:
+  dataset: cifar10
+  data_dir: data
+  num_workers: 4
+  batch_size: 128
+
+model:
+  name: resnet34
+  num_classes: 10
+
+train:
+  epochs: 50
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+
+  # CIFAR-10 standard augmentation
+  random_crop: true
+  random_flip: true
+
+  # Keep baseline clean for Experiment 1
+  label_smoothing: 0.0
+
+eval:
+  conf_threshold: 0.90
+  ece_bins: 15
