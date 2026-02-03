@@ -23,3 +23,16 @@ models/
 
 # Logs
 *.log
+
+# Calibration artifacts
+calibration/
+checkpoints/
+
+# Evaluation outputs
+plots/
+figures/
+*.json
+
+# Large model checkpoints (safety net)
+*.pt
+*.pth
